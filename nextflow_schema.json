@@ -226,9 +226,9 @@
                     "help_text": "Maps to PCGR `--call_conf_tag`."
                 },
                 "effective_target_size_mb": {
-                    "type": "integer",
+                    "type": "number",
                     "default": 34,
-                    "description": "Effective target size in Mb for TMB calculation."
+                    "description": "Effective target size in Mb for TMB calculation, for PCGR and pyTMB."
                 },
                 "input_cpsr": {
                     "type": "string",
@@ -401,6 +401,44 @@
                     "type": "number",
                     "default": 0.002,
                     "description": "Maximum global gnomAD AF tolerated in tumor-only filtering."
+                }
+            }
+        },
+        "pytmb_options": {
+            "title": "pyTMB options",
+            "type": "object",
+            "description": "Configuration options for tumor mutational burden (TMB) estimation with pyTMB.",
+            "default": "",
+            "properties": {
+                "run_pytmb": {
+                    "type": "boolean",
+                    "description": "Estimate TMB with pyTMB, from the Mutect2 calls and independent of PCGR."
+                },
+                "pytmb_bed": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.bed$",
+                    "description": "Path to a BED file with the target regions. Their total length is used instead of `effective_target_size_mb`.",
+                    "help_text": "The file has to be uncompressed, without header lines and without overlapping regions. It only sets the target size, calls outside the regions are still counted."
+                },
+                "pytmb_dp_min": {
+                    "type": "integer",
+                    "default": 20,
+                    "description": "Minimum tumor depth for a variant to be counted.",
+                    "help_text": "Maps to pyTMB `--minDepth`."
+                },
+                "pytmb_af_min": {
+                    "type": "number",
+                    "default": 0.05,
+                    "description": "Minimum tumor allelic fraction for a variant to be counted.",
+                    "help_text": "Maps to pyTMB `--vaf`."
+                },
+                "pytmb_ad_min": {
+                    "type": "integer",
+                    "default": 2,
+                    "description": "Minimum tumor allelic depth (ALT-supporting reads) for a variant to be counted.",
+                    "help_text": "Maps to pyTMB `--minAltDepth`."
                 }
             }
         },
@@ -657,6 +695,9 @@
         },
         {
             "$ref": "#/$defs/pcgr_tumoronly_options"
+        },
+        {
+            "$ref": "#/$defs/pytmb_options"
         },
         {
             "$ref": "#/$defs/variantfiltering_options"

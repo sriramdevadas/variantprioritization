@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "pytmb"
+description: Annotate Mutect2 calls with VEP and estimate the tumor mutational burden (TMB) with pyTMB
+keywords:
+  - vcf
+  - somatic
+  - annotation
+  - tmb
+  - tumor mutational burden
+components:
+  - ensemblvep/vep
+  - tmb/pytmb
+input:
+  - vcf_files:
+      type: map
+      description: |
+        Channel of reformatted somatic VCF tuples, one per caller, in which the tumor sample is named TUMOR.
+        Only the ones with meta.tool 'mutect2' are used.
+        Structure: [ val(meta), path(vcf.gz), path(vcf.gz.tbi) ]
+  - vep_cache:
+      type: file
+      description: |
+        Channel containing the VEP cache directory.
+        Structure: [ path(vep_cache) ]
+  - genome:
+      type: string
+      description: The reference genome
+      enum:
+        - GRCh38
+        - GRCh37
+  - vep_species:
+      type: string
+      description: Species of the VEP cache
+  - vep_cache_version:
+      type: string
+      description: Version of the VEP cache
+      pattern: "^[0-9]+$"
+  - bed:
+      type: string
+      description: Path to a BED file with the target regions, can be null. Their total length is used as the target size
+      pattern: "*.bed"
+  - target_size_mb:
+      type: float
+      description: Target size in Mb, used when there is no BED file
+
+output:
+  - tmb_log:
+      type: file
+      description: |
+        Channel containing the pyTMB report with the filters, variant counts, target size and TMB.
+        Structure: [ val(meta), path(log) ]
+      pattern: "*.log"
+  - export_vcf:
+      type: file
+      description: |
+        Channel containing the variants counted for the TMB.
+        Structure: [ val(meta), path(vcf.gz) ]
+      pattern: "*_export.vcf.gz"
+authors:
+  - "@sriramdevadas"
+maintainers:
+  - "@sriramdevadas"

@@ -14,3 +14,4 @@ reference/**
 **/*.{vcf,vcf.gz,vcf.gz.tbi}
 pcgr/**/*.{conf,html,yaml,xlsx}
 cpsr/**/*.{conf,html,yaml,xlsx}
+pytmb/*.log

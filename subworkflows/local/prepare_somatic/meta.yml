@@ -33,6 +33,12 @@ output:
         When params.cna_analysis is true: [ val(meta), path(vcf.gz), path(vcf.gz.tbi), path(cna) ]
         Otherwise: [ val(meta), path(vcf.gz), path(vcf.gz.tbi), [] ]
       pattern: "*.vcf.gz"
+  - reformatted_vcf:
+      type: map
+      description: |
+        Channel of reformatted VCF tuples, one per caller, with the samples named NORMAL and TUMOR.
+        Structure: [ val(meta), path(vcf.gz), path(vcf.gz.tbi) ]
+      pattern: "*.vcf.gz"
 authors:
   - "@famosab"
 maintainers:

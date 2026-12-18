@@ -8,6 +8,7 @@ include { REFERENCE_DATA         } from '../../subworkflows/local/reference_data
 include { INPUT_PREPROCESSING    } from '../../subworkflows/local/input_preprocessing'
 include { PREPARE_SOMATIC        } from '../../subworkflows/local/prepare_somatic'
 include { PCGR_RUN               } from '../../modules/local/pcgr/run'
+include { PYTMB                  } from '../../subworkflows/local/pytmb'
 include { CPSR_RUN               } from '../../modules/local/cpsr/run'
 
 
@@ -76,6 +77,21 @@ workflow VARIANTPRIORITIZATION {
         ch_pcgr_dir.collect(),
         ch_vep_cache.collect(),
     )
+
+    //
+    // SUBWORKFLOW: pyTMB (somatic, Mutect2 only)
+    //
+    if (params.run_pytmb) {
+        PYTMB(
+            PREPARE_SOMATIC.out.reformatted_vcf,
+            ch_vep_cache.collect(),
+            params.genome,
+            params.vep_species,
+            params.vep_cache_version,
+            params.pytmb_bed,
+            params.effective_target_size_mb,
+        )
+    }
 
     //
     // SUBWORKFLOW: cpsr

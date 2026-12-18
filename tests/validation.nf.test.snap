@@ -82,12 +82,14 @@
                 "pipeline_info/nf_core_variantprioritization_software_mqc_versions.yml",
                 "reference"
             ],
-            "No warnings"
+            [
+                "WARN: No Mutect2 calls for test.test, so pyTMB skips it."
+            ]
         ],
-        "timestamp": "2026-07-14T18:45:05.002882682",
+        "timestamp": "2026-12-18T11:46:13.846073",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.2"
+            "nextflow": "25.10.4"
         }
     },
     "Duplicated germline sample IDs (invalid)": {
@@ -246,12 +248,16 @@
                 "pipeline_info/nf_core_variantprioritization_software_mqc_versions.yml",
                 "reference"
             ],
-            "No warnings"
+            [
+                "WARN: No Mutect2 calls for testA.test, so pyTMB skips it.",
+                "WARN: No Mutect2 calls for testB.test, so pyTMB skips it.",
+                "WARN: No Mutect2 calls for testC.test, so pyTMB skips it."
+            ]
         ],
-        "timestamp": "2026-07-14T18:45:56.428245108",
+        "timestamp": "2026-12-18T11:46:53.615968",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.2"
+            "nextflow": "25.10.4"
         }
     }
 }

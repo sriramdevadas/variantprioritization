@@ -1,0 +1,101 @@
+{
+    "human - mutect2 and strelka, target size in Mb": {
+        "content": [
+            [
+                "HCC1395.HCC1395T.mutect2.pytmb.log"
+            ],
+            [
+                "Warning: --filterPolym argument not provided while --polymDb is specified!",
+                "pyTMB version= 1.6.0",
+                "Input= HCC1395.HCC1395T.mutect2.vep.vcf.gz",
+                "Sample= TUMOR",
+                "Config caller= mutect2.yml",
+                "Config databases= vep.yml",
+                "Filters:",
+                "-------",
+                "VAF= 0.05",
+                "MAF= 1",
+                "minDepth= 20",
+                "minAltDepth= 2",
+                "filterLowQual= True",
+                "filterIndels= False",
+                "filterCoding= False",
+                "filterNonCoding= True",
+                "filterSplice= False",
+                "filterSyn= True",
+                "filterNonSyn= False",
+                "filterCancerHotspot= False",
+                "filterPolym= False",
+                "Filter statistics:",
+                "------------------",
+                "  VAF= 3 (9.09%)",
+                "  DEPTH= 2 (6.06%)",
+                "  NONCODING= 17 (51.52%)",
+                "  SYN= 3 (9.09%)",
+                "Total number of variants= 33",
+                "Non-informative variants= 0",
+                "Variants after filters= 8",
+                "Effective Genome Size= 1500000",
+                "TMB= 5.33",
+                "TMB_95CI_low= 2.0",
+                "TMB_95CI_high= 9.33"
+            ],
+            [
+                "HCC1395.HCC1395T.mutect2.pytmb_export.vcf.gz:md5,242c65f1bc51516524330bd81c00072b"
+            ]
+        ],
+        "timestamp": "2026-12-18T11:17:14.644039",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "human - mutect2, target size from BED": {
+        "content": [
+            [
+                "Warning: --filterPolym argument not provided while --polymDb is specified!",
+                "pyTMB version= 1.6.0",
+                "Input= HCC1395.HCC1395T.mutect2.vep.vcf.gz",
+                "Sample= TUMOR",
+                "Config caller= mutect2.yml",
+                "Config databases= vep.yml",
+                "Filters:",
+                "-------",
+                "VAF= 0.05",
+                "MAF= 1",
+                "minDepth= 20",
+                "minAltDepth= 2",
+                "filterLowQual= True",
+                "filterIndels= False",
+                "filterCoding= False",
+                "filterNonCoding= True",
+                "filterSplice= False",
+                "filterSyn= True",
+                "filterNonSyn= False",
+                "filterCancerHotspot= False",
+                "filterPolym= False",
+                "Filter statistics:",
+                "------------------",
+                "  VAF= 3 (9.09%)",
+                "  DEPTH= 2 (6.06%)",
+                "  NONCODING= 17 (51.52%)",
+                "  SYN= 3 (9.09%)",
+                "Total number of variants= 33",
+                "Non-informative variants= 0",
+                "Variants after filters= 8",
+                "Effective Genome Size= 40001",
+                "TMB= 200.0",
+                "TMB_95CI_low= 75.0",
+                "TMB_95CI_high= 349.99"
+            ],
+            [
+                "HCC1395.HCC1395T.mutect2.pytmb_export.vcf.gz:md5,242c65f1bc51516524330bd81c00072b"
+            ]
+        ],
+        "timestamp": "2026-12-18T11:17:31.274865",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}

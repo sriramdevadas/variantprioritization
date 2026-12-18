@@ -77,4 +77,5 @@ workflow PREPARE_SOMATIC {
 
     emit:
     pcgr_ready_vcf
+    reformatted_vcf = vcf_ch
 }

@@ -1,0 +1,98 @@
+nextflow_workflow {
+
+    name "Test Subworkflow PYTMB"
+    script "../main.nf"
+    workflow "PYTMB"
+
+    tag "subworkflows"
+    tag "subworkflows_"
+    tag "subworkflows/pytmb"
+    tag "ensemblvep/vep"
+    tag "tmb/pytmb"
+    tag "untar"
+    tag "ci_test"
+
+    setup {
+        run("UNTAR") {
+            script "../../../../modules/nf-core/untar/main.nf"
+            process {
+                """
+                input[0] = [
+                    [id:'vep_cache'],
+                    file(params.pipelines_testdata_base_path + 'reference/vep_cache_113_GRCh38_chr22.tar.gz', checkIfExists: true)
+                ]
+                """
+            }
+        }
+    }
+
+    test("human - mutect2 and strelka, target size in Mb") {
+
+        when {
+            workflow {
+                """
+                input[0] = channel.of(
+                    [
+                        [id:'HCC1395.HCC1395T.mutect2', patient:'HCC1395', sample:'HCC1395T', status:'somatic', tool:'mutect2'],
+                        file(params.pipelines_testdata_base_path + 'module_data/preparevcf/HCC1395.HCC1395T.mutect2.reformatted.vcf.gz', checkIfExists: true),
+                        file(params.pipelines_testdata_base_path + 'module_data/preparevcf/HCC1395.HCC1395T.mutect2.reformatted.vcf.gz.tbi', checkIfExists: true)
+                    ],
+                    [
+                        [id:'HCC1395.HCC1395T.strelka_snv', patient:'HCC1395', sample:'HCC1395T', status:'somatic', tool:'strelka_snv'],
+                        file(params.pipelines_testdata_base_path + 'module_data/preparevcf/HCC1395.HCC1395T.strelka_snv.reformatted.vcf.gz', checkIfExists: true),
+                        file(params.pipelines_testdata_base_path + 'module_data/preparevcf/HCC1395.HCC1395T.strelka_snv.reformatted.vcf.gz.tbi', checkIfExists: true)
+                    ]
+                )
+                input[1] = UNTAR.out.untar.map { meta, cache -> cache }.collect()
+                input[2] = 'GRCh38'
+                input[3] = 'homo_sapiens'
+                input[4] = 113
+                input[5] = null
+                input[6] = 1.5
+                """
+            }
+        }
+        then {
+            assert workflow.success
+            assertAll(
+                { assert snapshot(
+                    workflow.out.tmb_log.collect { meta, log -> file(log).name },
+                    path(workflow.out.tmb_log.get(0).get(1)).readLines().findAll { line -> line && !line.startsWith('When=') },
+                    workflow.out.export_vcf.collect { meta, vcf -> file(vcf).name + ":md5," + path(vcf).vcf.variantsMD5 }
+                    ).match() }
+            )
+        }
+    }
+
+    test("human - mutect2, target size from BED") {
+
+        when {
+            workflow {
+                """
+                input[0] = channel.of(
+                    [
+                        [id:'HCC1395.HCC1395T.mutect2', patient:'HCC1395', sample:'HCC1395T', status:'somatic', tool:'mutect2'],
+                        file(params.pipelines_testdata_base_path + 'module_data/preparevcf/HCC1395.HCC1395T.mutect2.reformatted.vcf.gz', checkIfExists: true),
+                        file(params.pipelines_testdata_base_path + 'module_data/preparevcf/HCC1395.HCC1395T.mutect2.reformatted.vcf.gz.tbi', checkIfExists: true)
+                    ]
+                )
+                input[1] = UNTAR.out.untar.map { meta, cache -> cache }.collect()
+                input[2] = 'GRCh38'
+                input[3] = 'homo_sapiens'
+                input[4] = 113
+                input[5] = params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/genome.bed'
+                input[6] = 34
+                """
+            }
+        }
+        then {
+            assert workflow.success
+            assertAll(
+                { assert snapshot(
+                    path(workflow.out.tmb_log.get(0).get(1)).readLines().findAll { line -> line && !line.startsWith('When=') },
+                    workflow.out.export_vcf.collect { meta, vcf -> file(vcf).name + ":md5," + path(vcf).vcf.variantsMD5 }
+                    ).match() }
+            )
+        }
+    }
+}
