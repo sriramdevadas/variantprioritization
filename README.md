@@ -23,6 +23,7 @@
 
 **nf-core/variantprioritization** is a bioinformatics analysis pipeline for the functional annotation and translation of somatic SNVs/InDels and copy number abberations for precision cancer medicine using [Personal Cancer Genome Reporter (PCGR)](https://github.com/sigven/pcgr/).
 **nf-core/variantprioritization** offers germline SNVs/INDELS intepretation and annotation using [Cancer Predisposition Sequencing Reporter (CPSR)](https://github.com/sigven/cpsr/).
+**nf-core/variantprioritization** can also estimate the tumor mutational burden (TMB) from Mutect2 calls using [pyTMB](https://github.com/bioinfo-pf-curie/TMB).
 
 <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/pipeline_dark.svg">

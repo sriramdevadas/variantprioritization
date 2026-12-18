@@ -167,6 +167,27 @@ Finally, the maximum values for `TAF`, `TDP`, `NAF`, `NDP`, `ADT`, `ADN` are tak
 1       1212740 .       A       C       3793.8  PASS    NDP=145;NAF=0.011;TDP=126;TAF=1;TAL=mutect2,strelka
 ```
 
+## Tumor mutational burden with pyTMB
+
+PCGR can estimate the tumor mutational burden (TMB) for its report (`--estimate_tmb`). With `--run_pytmb` the pipeline also estimates it with [pyTMB](https://github.com/bioinfo-pf-curie/TMB), independent of PCGR. It annotates the reformatted Mutect2 calls of each sample with VEP and divides the number of variants that count by the target size in Mb. This works for tumor-normal and tumor-only samples. Calls from other tools are not used, and samples without Mutect2 calls are skipped with a warning.
+
+VEP uses the same cache as PCGR and CPSR (`--vep_cache`, `--vep_cache_version` and `--vep_species`). The other `--vep_*` options do not apply here.
+
+A variant counts if it
+
+- passed the filters of Mutect2. An empty `FILTER` column counts as passed, so use the filtered Mutect2 VCF as input.
+- has a tumor depth of at least 20 (`--pytmb_dp_min`), an allelic fraction of at least 0.05 (`--pytmb_af_min`) and at least 2 supporting reads (`--pytmb_ad_min`).
+- is coding or close to a splice site, and not synonymous.
+
+These are the settings pyTMB recommends for whole exome sequencing, without its filter for known germline variants.
+
+The target size is `--effective_target_size_mb`, the same parameter PCGR uses. Its default of 34 Mb is about the size of all coding regions, which fits whole exome and whole genome data. For a gene panel, set it to the coding size of the panel or provide the target regions with `--pytmb_bed`, then pyTMB takes their total length instead. As only coding variants count, regions that are not coding make the TMB too low.
+
+The BED file must not be compressed or have `track` or `browser` lines. Merge overlapping regions first, as pyTMB would count them twice. The file only sets the target size, calls outside of the regions are not removed.
+
+> [!WARNING]
+> Variants are not filtered by population frequency yet. Tumor-only calls can still contain germline variants, so the TMB of these samples can be too high.
+
 ## Core Nextflow arguments
 
 > [!NOTE]

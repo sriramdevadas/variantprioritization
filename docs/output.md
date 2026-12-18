@@ -14,6 +14,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 - [VCF preprocessing](#vcf-preprocessing) – optional bgzip/tabix, left-normalisation and filtering
 - [Variant formatting and intersection](#variant-formatting-and-intersection) – reheader VCFs, merge caller support, and reformat CNAs
 - [PCGR](#pcgr) – combined somatic variant annotation and reporting
+- [pyTMB](#pytmb) – optional tumor mutational burden estimate from Mutect2 calls
 - [CPSR](#cpsr) – combined germline variant annotation and reporting
 - [MultiQC](#multiqc) – aggregate QC and provenance reporting
 - [Pipeline information](#pipeline-information) – run metadata and software versions
@@ -81,6 +82,21 @@ Variants are first intersected across somatic callers to capture support per too
 </details>
 
 PCGR ingests the unified somatic VCF (and optional allele-specific CNA table) together with the provided reference bundle and VEP cache to produce interactive and machine-readable reports per sample.
+
+### pyTMB
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `ensemblvep/`
+  - `{sample}.mutect2.vep.vcf.gz` and `.tbi`: Mutect2 calls annotated with VEP, the input for pyTMB.
+- `pytmb/`
+  - `{sample}.mutect2.pytmb.log`: report with the settings, the number of variants removed by each filter, the target size and the TMB with its 95% confidence interval.
+  - `{sample}.mutect2.pytmb_export.vcf.gz`: the variants that were counted.
+
+</details>
+
+With `--run_pytmb`, pyTMB estimates the tumor mutational burden (TMB) of each sample that has Mutect2 calls, independent of PCGR. See the [usage documentation](https://nf-co.re/variantprioritization/usage#tumor-mutational-burden-with-pytmb) for what is counted and how the target size is set.
 
 ### CPSR
 

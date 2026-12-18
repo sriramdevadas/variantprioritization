@@ -14,6 +14,10 @@
 
 > Li H: A statistical framework for SNP calling, mutation discovery, association mapping and population genetical parameter estimation from sequencing data. Bioinformatics. 2011 Nov 1;27(21):2987-93. doi: 10.1093/bioinformatics/btr509. PubMed PMID: 21903627; PubMed Central PMCID: PMC3198575.
 
+- [Ensembl VEP](https://pubmed.ncbi.nlm.nih.gov/27268795/)
+
+> McLaren W, Gil L, Hunt SE, Riat HS, Ritchie GR, Thormann A, Flicek P, Cunningham F. The Ensembl Variant Effect Predictor. Genome Biol. 2016 Jun 6;17(1):122. doi: 10.1186/s13059-016-0974-4. PubMed PMID: 27268795; PubMed Central PMCID: PMC4893825.
+
 - [MultiQC](https://pubmed.ncbi.nlm.nih.gov/27312411/)
 
 > Ewels P, Magnusson M, Lundin S, Käller M. MultiQC: summarize analysis results for multiple tools and samples in a single report. Bioinformatics. 2016 Oct 1;32(19):3047-8. doi: 10.1093/bioinformatics/btw354. Epub 2016 Jun 16. PubMed PMID: 27312411; PubMed Central PMCID: PMC5039924.
@@ -21,6 +25,10 @@
 - [PCGR](https://sigven.github.io/pcgr/)
 
 > Sigve Nakken, Ghislain Fournous, Daniel Vodák, Lars Birger Aaasheim, Ola Myklebost, and Eivind Hovig. Personal Cancer Genome Reporter: variant interpretation report for precision oncology (2017). Bioinformatics. 34(10):1778–1780. doi:10.1093/bioinformatics/btx817
+
+- [pyTMB](https://pubmed.ncbi.nlm.nih.gov/38378561/)
+
+> Dupain C, Gutman T, Girard E, Kamoun C, Marret G, Castel-Ajgal Z, Sablin MP, Neuzillet C, Borcoman E, Hescot S, Callens C, Trabelsi-Grati O, Melaabi S, Vibert R, Antonio S, Franck C, Galut M, Guillou I, Halladjian M, Allory Y, Cyrta J, Romejon J, Frouin E, Stoppa-Lyonnet D, Wong J, Le Tourneau C, Bièche I, Servant N, Kamal M, Masliah-Planchon J. Tumor mutational burden assessment and standardized bioinformatics approach using custom NGS panels in clinical routine. BMC Biol. 2024 Feb 20;22(1):43. doi: 10.1186/s12915-024-01839-8. PubMed PMID: 38378561; PubMed Central PMCID: PMC10880437.
 
 - [Tabix](https://academic.oup.com/bioinformatics/article/27/5/718/262743?login=false)
 

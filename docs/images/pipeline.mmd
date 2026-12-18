@@ -3,6 +3,7 @@
 %%metro file: vcf_in | VCF
 %%metro file: report_pcgr | HTML
 %%metro file: report_cpsr | HTML
+%%metro file: report_pytmb | LOG
 %%metro line: somatic | Somatic | #4CAF50
 %%metro line: germline | Germline | #9923A0
 %%metro line: reference | Reference | #2196F3
@@ -52,6 +53,15 @@ graph LR
         cpsr -->|germline| report_cpsr
     end
 
+    subgraph run_pytmb [pyTMB]
+        vep[VEP]
+        pytmb[pyTMB]
+        report_pytmb[ ]
+
+        vep -->|somatic| pytmb
+        pytmb -->|somatic| report_pytmb
+    end
+
     %% Inter-section edges
     get_pcgr -->|reference| cpsr
     get_vep -->|reference| cpsr
@@ -61,3 +71,5 @@ graph LR
     prepare_pcgr -->|somatic| pcgr
     get_pcgr -->|reference| pcgr
     get_vep -->|reference| pcgr
+    reformat_vcf -->|somatic| vep
+    get_vep -->|reference| vep

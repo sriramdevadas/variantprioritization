@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - [#94](https://github.com/nf-core/variantprioritization/pull/94) - added optional column 'sex' to samplesheet (@HomoPolyethylen)
+- [#XXX](https://github.com/nf-core/variantprioritization/pull/XXX) - added TMB estimation with pyTMB for Mutect2 calls (@sriramdevadas)
 
 ### Changed
 
@@ -25,16 +26,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 | Dependency | Old version | New version |
 | ---------- | ----------- | ----------- |
 | bcftools   | 1.22        | 1.23.1      |
+| ensemblvep |             | 116.3       |
 | htslib     | 1.21        | 1.24        |
 | MultiQC    | 1.32        | 1.35        |
+| pyTMB      |             | 1.6.0       |
 
 ### Parameters
 
-| Params         | status                         |
-| -------------- | ------------------------------ |
-| `tumor_site`   | removed / moved to samplesheet |
-| `tumor_purity` | removed / moved to samplesheet |
-| `tumor_ploidy` | removed / moved to samplesheet |
+| Params                     | status                         |
+| -------------------------- | ------------------------------ |
+| `tumor_site`               | removed / moved to samplesheet |
+| `tumor_purity`             | removed / moved to samplesheet |
+| `tumor_ploidy`             | removed / moved to samplesheet |
+| `run_pytmb`                | added                          |
+| `pytmb_bed`                | added                          |
+| `pytmb_dp_min`             | added                          |
+| `pytmb_af_min`             | added                          |
+| `pytmb_ad_min`             | added                          |
+| `effective_target_size_mb` | accepts decimals               |
 
 ## v1.0.0 - 09.04.2026 - Jane Addams
 
